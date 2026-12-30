@@ -131,7 +131,7 @@ label.row input{width:22px;height:22px;margin:0;accent-color:var(--acc)}
   <input id="file" type="file" accept="image/png,image/jpeg" hidden>
 </header>
 <p id="msg" role="alert"></p>
-<section id="drop" class="glass"><div><h2 id="dropTitle">Chọn hoặc kéo ảnh PNG, JPG vào đây</h2><p class="mute" id="dropSub">Nên dùng PNG xuất thẳng từ file thiết kế. Khổ 6000 × 5000 px chia khớp hoàn toàn cho bài 5 ảnh.</p><button class="primary" id="pick2">Chọn ảnh</button></div>
+<section id="drop" class="glass"><div><h2 id="dropTitle">Chọn hoặc kéo ảnh PNG, JPG vào đây</h2><p class="mute" id="dropSub">Chọn ảnh có đuôi file PNG hoặc JPG</p><button class="primary" id="pick2">Chọn ảnh</button></div>
   <div id="scene" aria-hidden="true"><div id="cube"></div></div></section>
 <main hidden>
   <div>
@@ -412,7 +412,7 @@ async function loadFile(f){
     let best=Infinity;S.more=false;[11,8,3,0,2].forEach(i=>{const L=LAYOUTS[i];const g=geom(L,6000),d=Math.abs(Math.log(g.W/g.H/(r.w/r.h)));if(d<best-1e-2){best=d;S.L=i}});
     $("drop").hidden=true;document.querySelector("main").hidden=false;refit();
   }catch(e){$("msg").textContent=e.message;document.querySelector("main").hidden=true;$("drop").hidden=false}
-  $("dropTitle").textContent="Chọn hoặc kéo ảnh PNG, JPG vào đây";$("dropSub").textContent="Nên dùng PNG xuất thẳng từ file thiết kế. Khổ 6000 × 5000 px chia khớp hoàn toàn cho bài 5 ảnh.";$("pick2").hidden=false;$("drop").classList.remove("load");
+  $("dropTitle").textContent="Chọn hoặc kéo ảnh PNG, JPG vào đây";$("dropSub").textContent="Chọn ảnh có đuôi file PNG hoặc JPG";$("pick2").hidden=false;$("drop").classList.remove("load");
   S.busy=false;$("go").disabled=false;$("file").value="";
 }
 /* ---------- ZIP không nén ---------- */
